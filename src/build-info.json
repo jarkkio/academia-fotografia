@@ -1,5 +1,5 @@
 {
   "version": "0.1.0",
-  "build": "dev-initial",
-  "purpose": "Identificar el despliegue de la aplicación y distinguirlo de la página reservada"
+  "build": "dev-reconnection-check",
+  "purpose": "Prueba de reconexión de Cloudflare Pages"
 }
