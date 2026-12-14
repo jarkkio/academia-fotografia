@@ -4,7 +4,8 @@ import {join} from "node:path";
 import {createHash} from "node:crypto";
 import {deflateSync} from "node:zlib";
 import {execFileSync} from "node:child_process";
-execFileSync(process.execPath,["--test","tests/math.test.js"],{stdio:"inherit"});
+import {makeWorker} from "./service-worker.js";
+execFileSync(process.execPath,["--test","tests/math.test.js","tests/service-worker.test.js"],{stdio:"inherit"});
 rmSync("dist",{recursive:true,force:true});mkdirSync("dist");cpSync("src","dist",{recursive:true});
 const dev=process.env.CF_PAGES_BRANCH==="dev"||process.env.CF_PAGES_BRANCH===undefined;
 const manifest=JSON.parse(readFileSync("dist/manifest.webmanifest","utf8"));if(dev){manifest.name+=" DEV";manifest.short_name+=" DEV"}writeFileSync("dist/manifest.webmanifest",JSON.stringify(manifest));
@@ -15,9 +16,9 @@ for(const n of [180,192,512])writeFileSync("dist/icon-"+n+".png",icon(n));
 function walk(d,p=""){return readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(join(d,e.name),p+e.name+"/"):[p+e.name])}
 const list=walk("dist").filter(p=>!p.startsWith("_")).sort();
 const hash=createHash("sha256");for(const p of list)hash.update(p).update(readFileSync(join("dist",p)));
-const version="academy-"+hash.digest("hex").slice(0,16),urls=list.map(p=>"/"+p);
-const sw="const CACHE="+JSON.stringify(version)+"; const ASSETS="+JSON.stringify(urls)+";\n"+
-"self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));\n"+
-"self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('academy-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));\n"+
-"self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin)return;if(r.mode==='navigate'){e.respondWith(caches.open(CACHE).then(c=>c.match('/index.html')).then(v=>v||fetch(r)));return}if(ASSETS.includes(u.pathname))e.respondWith(caches.open(CACHE).then(c=>c.match(u.pathname)).then(v=>v||fetch(r)));});\n";
+// Include the worker logic in the cache fingerprint, not just the app assets.
+hash.update(readFileSync("scripts/service-worker.js"));
+const version="academy-"+hash.digest("hex").slice(0,16);
+const urls=list.map(p=>p==="index.html"?"/":"/"+p);
+const sw=makeWorker(version,urls);
 writeFileSync("dist/sw.js",sw);console.log("Build",version,urls.length,"recursos");
