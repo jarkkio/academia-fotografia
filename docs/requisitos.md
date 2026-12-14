@@ -1,0 +1,36 @@
+# Alcance y trazabilidad inicial
+
+La especificación de 18 apartados del propietario es la línea base; no se eliminan requisitos por estar pendientes. Esta primera entrega no reemplaza el documento original. Nombre comercial pendiente.
+
+| Bloque | Disponible en DEV 0.1.0 | Pendiente |
+|---|---|---|
+| Academia | 10 rutas visibles; 7 lecciones reales de fundamentos/exposición/matemáticas | resto del temario de 10 niveles |
+| Laboratorio | exposición, equivalencia, inverso cuadrado, ND, número guía y distancia, profundidad de campo y ángulo | apertura visual, movimiento, ruido, focal, recorte, perspectiva, planos, ángulos, composición, histograma, rango dinámico, posición/potencia flash, equilibrio ambiente/flash, esquemas, dureza, temperatura, WB, CTO/CTB, modificadores, grading, máscaras, aspecto |
+| Campo | 6 paneles de cálculo compartidos, glosario, consulta breve | NPF/regla 500, impresión, diagramador, EXIF, comparación, selector, diagnóstico, guías, equivalencia focal y potencia inversa |
+| Mi equipo | inventario local y carga inicial sin validar | catálogo oficial y personalización con datos verificados |
+| Aprendizaje | quiz con feedback, intentos, aprobaciones, notas, favoritos, última lección, búsqueda, práctica autorreportada, exportación/importación | diagnóstico, marcadores diferenciados, repaso espaciado, tarjetas, retos, itinerarios personalizados, evaluación práctica |
+| UI/PWA | navegación responsive, tema claro/oscuro/auto, iconos, manifest, SW | pruebas de instalación y accesibilidad, mejora visual, descarga selectiva |
+| QA | pruebas matemáticas en build | Playwright, axe, Lighthouse, matriz dispositivos, revisión pedagógica, licencias, seguridad, recuperación de datos, validación científica independiente |
+| Entornos | dev/main, dos URLs Cloudflare configuradas por propietario | comprobar aislamiento, rollback, pipeline CI y protección efectiva antes de release |
+
+## Temario macro preservado
+1 Fundamentos: cámara, luz, óptica básica, sensores, formatos, RAW/JPEG, resolución, rango dinámico, obturación.
+2 Exposición: apertura/DOF/bokeh, tiempo/movimiento, ISO/ruido, medición, modos, histogramas, compensación, bracketing, ETTR.
+3 Matemáticas: stops y fracciones, EV/EV100, equivalencia, reciprocidad, escalas f/T, inverso cuadrado, número guía/potencia, DOF, hiperfocal, ND, logaritmos.
+4 Óptica/enfoque: focal, ángulo, recorte, perspectiva, objetivos, distorsión, aberraciones, viñeteo, difracción, estabilización, AF/MF, seguimiento.
+5 Lenguaje: todos los planos y ángulos definidos por propietario, comparaciones del mismo sujeto, composición, proporciones, narrativa y formatos.
+6 Luz natural: dureza, tamaño aparente, intensidad, dirección, sombras, ventana, hora dorada/azul, reflectores, difusores, temperatura y WB.
+7 Flash prioritario: directo/rebotado/remoto, disparadores, grupos/canales, TTL/manual/Multi, compensación, potencia, duración, reciclaje, sincronía/HSS/cortinillas, distancia, ambiente, grupos, ratios, errores y todos los modificadores.
+8 Retrato: dirección, poses, expresión, vestuario, localizaciones, moodboards, color, consentimiento, diagramas de todos los esquemas originales.
+9 Edición: RAW, curvas, niveles, HSL, grading, máscaras, retoque, ruido, enfoque, óptica, XMP, color/ICC, exportación, organización, respaldos y herramientas gratuitas.
+10 Especializaciones: todos los géneros originales, portafolio, curaduría, estilo.
+
+## DMADV y roadmap
+Define: alcance anterior, usuario principiante y fotógrafo avanzado, costo cero, privacidad.
+Measure: CTQ de exactitud, usabilidad, accesibilidad, aprendizaje y disponibilidad; métricas objetivo, no resultados.
+Analyze: riesgos de simulación, almacenamiento, licencias, alcance y coste.
+Design: primera vertical actual; siguiente prioridad flash, luz, matemáticas y composición visual.
+Verify: matriz de pruebas por versión y revisión humana previa a release.
+DMAIC tras liberación: observar problemas con consentimiento, analizar causas y controlar cambios. No telemetría externa por defecto.
+
+Próximas entregas: ampliar fundamentos + flash y exposición; planos/ángulos y composición controlada; diagramador de iluminación; progreso avanzado; óptica/revelado/especialización; QA integral; producción solo con autorización.
