@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
-  "build": "dev-reconnection-check",
-  "purpose": "Prueba de reconexión de Cloudflare Pages"
+  "version": "0.2.0",
+  "build": "dev-flash-foundations",
+  "environment": "dev"
 }
