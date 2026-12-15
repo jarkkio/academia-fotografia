@@ -1,0 +1,12 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {frames,angles,presets,position,elevationHeight,sourceAngle,aspectCrop} from "../src/core/visual.js";
+import {visualDescriptions,renderVisualLab} from "../src/ui/visual-labs.js";
+import {lessons} from "../src/content/lessons.js";
+const eq=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,a+" != "+b);
+test("diez encuadres válidos dentro de escena",()=>{assert.equal(frames.length,10);for(const f of frames){assert.ok(f[2]>=0&&f[3]>=0&&f[4]>0&&f[5]>0&&f[2]+f[4]<=360&&f[3]+f[5]<=300)}});
+test("once ángulos y categorías independientes",()=>{assert.equal(angles.length,11);assert.equal(angles.find(a=>a[0]==="Cenital")[1],90);assert.equal(angles.find(a=>a[0]==="Nadir")[1],-90);assert.equal(angles.find(a=>a[0]==="Holandés")[3],25)});
+test("posiciones cardinales y distancia euclidiana",()=>{for(const a of [-180,-90,0,45,90,180]){const p=position(a,2);eq(Math.hypot(p.x,p.y),2)}eq(position(0,2).y,2);eq(position(90,2).x,2)});
+test("altura y tamaño angular",()=>{eq(elevationHeight(2,45),3.6);eq(sourceAngle(2,1),90);assert.ok(sourceAngle(1,2)<sourceAngle(1,1))});
+test("formatos conservan proporción y área",()=>{for(const r of [1.5,4/3,.8,1,16/9,9/16,2.4]){const c=aspectCrop(360,300,r);eq(c.width/c.height,r);assert.ok(c.retained>0&&c.retained<=1+1e-12)}eq(aspectCrop(360,300,1).retained,5/6)});
+test("entradas inválidas",()=>{assert.throws(()=>sourceAngle(1,0),RangeError);assert.throws(()=>position(181,2),RangeError);assert.throws(()=>aspectCrop(360,300,0),RangeError)});
+test("laboratorios y lecciones visuales enlazados",()=>{assert.equal(Object.keys(visualDescriptions).length,5);assert.equal(typeof renderVisualLab,"function");assert.equal(presets.length,8);assert.equal(lessons.length,25);for(const id of Object.keys(visualDescriptions))assert.ok(lessons.some(l=>l.lab===id),id)});
