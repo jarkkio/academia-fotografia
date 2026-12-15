@@ -40,3 +40,10 @@ Próximas entregas: ampliar fundamentos + flash y exposición; planos/ángulos y
 - Modelos ideales con supuestos visibles; sin simulación HSS/TTL ni especificaciones de equipo inferidas. Se conservan los IDs y esquema local 1.
 - Pendientes: esquemas de iluminación, modificadores detallados, planos/ángulos, composición, catálogo verificado y validación visual/educativa multidispositivo. Ningún requisito se elimina.
 - Incidencia Safari: usar raíz canónica sin redirecciones en caché; el usuario confirmó recuperación en navegación normal. Validación de futuras actualizaciones PWA aún pendiente.
+
+## Incremento DEV 0.3.0
+- 25 lecciones y 14 paneles: 10 planos, 11 ángulos o puntos de vista, composición y siete proporciones, diagramador con ocho presets y tamaño angular de fuente.
+- Diagramas propios SVG. Los recortes no simulan cambios de perspectiva; los diagramas de ángulos muestran posiciones, no fotografías. Las sombras del laboratorio de dureza son ilustrativas.
+- Los esquemas se ajustan mediante controles de posición, altura y distancia de las luces; arrastre directo, guardado/exportación de esquemas, comparativas fotográficas reales, presets adicionales, composición avanzada y modificadores exhaustivos quedan pendientes.
+- Pruebas de geometría y trazabilidad agregadas al build. Conservado esquema de progreso 1; validación real en Safari/PWA, accesibilidad y pedagógica pendientes.
+- Referencias nuevas: Nikon, Adobe, Tamron, University of Florida, Oxford University Press (resumen), Creative Hut y MPB. Sin código ni despliegues en main.
