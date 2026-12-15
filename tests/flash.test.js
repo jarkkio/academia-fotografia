@@ -10,3 +10,7 @@ test("apertura afecta ambas fuentes",()=>{const r=flashBalance({...b,n:8});eq(r.
 test("límite de sincronía y entradas",()=>{eq(flashBalance({...b,t:.001,power:0}).flash,0);assert.throws(()=>flashBalance({...b,t:.001}),RangeError);assert.throws(()=>flashBalance({...b,power:2}),RangeError)});
 test("potencia requerida, incluso superior a 1/1",()=>{eq(requiredFlashPower(32,100,4,4),.25);eq(requiredFlashPower(32,100,8,8),4);eq(requiredFlashPower(32,400,4,4),.0625)});
 test("tercios y medios de stop",()=>{eq(stopFactor(1/3)**3,2);eq(stopFactor(.5),Math.SQRT2);eq(stopFactor(-2),.25);assert.throws(()=>stopFactor(Infinity),RangeError)});
+
+import {lessons,sources,routes} from "../src/content/lessons.js";
+import {labIds} from "../src/ui/labs.js";
+test("integridad del temario: identificadores, niveles, referencias, enlaces y evaluaciones",()=>{assert.equal(new Set(lessons.map(l=>l.id)).size,lessons.length);for(const l of lessons){assert.ok(routes.some(r=>r.id===l.level),l.id);assert.ok(labIds.includes(l.lab),l.id);assert.ok(l.refs.length);for(const r of l.refs)assert.ok(sources[r],l.id+":"+r);for(const q of l.quiz)assert.ok(Number.isInteger(q.correct)&&q.correct>=0&&q.correct<q.a.length&&q.why)}});
