@@ -1,5 +1,6 @@
 
 import * as m from "../core/math.js";
+import {visualDescriptions,renderVisualLab} from "./visual-labs.js";
 import {flashBalance,requiredFlashPower,stopFactor} from "../core/flash.js";
 const fmt=(n,d=2)=>Number.isFinite(n)?new Intl.NumberFormat("es-MX",{maximumFractionDigits:d}).format(n):"∞";
 const tstr=t=>t<1?"1/"+fmt(1/t,2)+" s":fmt(t,4)+" s";
@@ -11,6 +12,7 @@ const nfield=(id="n",label="Apertura f/",v=4)=>field(id,label,.7,128,"any",v);
 const tfield=(id="t",label="Tiempo (s)",v=.008)=>field(id,label,.00001,3600,"any",v);
 const ifield=(id="iso",label="ISO",v=100)=>field(id,label,25,409600,1,v);
 const descriptions={
+ ...visualDescriptions,
  balance:["Flash y ambiente","Modelo A + B","Compara las contribuciones lineales con un destello manual completo. Sin HSS ni TTL."],
  power:["Potencia del flash","Modelo A","Calcula la fracción nominal necesaria usando número guía, ISO, abertura y distancia."],
  fractions:["Fracciones de stop","Modelo A","Convierte pasos, medios y tercios en factores de luz."],
@@ -24,6 +26,7 @@ const descriptions={
 export const labIds=Object.keys(descriptions);
 export function labCards(){return labIds.map((id)=>'<a class="tile" href="#lab/'+id+'"><span class="eyebrow">'+descriptions[id][1]+'</span><h3>'+descriptions[id][0]+'</h3><p>'+descriptions[id][2]+'</p><span class="arrow">Abrir herramienta →</span></a>').join("")}
 export function renderLab(root,id){
+ if(Object.hasOwn(visualDescriptions,id)){renderVisualLab(root,id);return;}
  const [title,kind,desc]=descriptions[id]??descriptions.exposure;
  root.innerHTML='<a class="back" href="#lab">← Laboratorio</a><div class="section-title"><div><span class="eyebrow">'+kind+'</span><h1>'+title+'</h1><p>'+desc+'</p></div></div><div class="lab-layout"><form id="controls" class="panel"><h2>Parámetros</h2><div id="fields" class="fields"></div><button class="secondary" type="reset">Restablecer</button></form><section class="panel results"><h2>Resultado</h2><p id="calcerror" role="alert"></p><div id="output" aria-live="polite"></div></section></div>';
  const form=root.querySelector("form"), fields=root.querySelector("#fields"), out=root.querySelector("#output"), err=root.querySelector("#calcerror");
