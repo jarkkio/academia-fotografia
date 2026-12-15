@@ -34,3 +34,9 @@ Verify: matriz de pruebas por versión y revisión humana previa a release.
 DMAIC tras liberación: observar problemas con consentimiento, analizar causas y controlar cambios. No telemetría externa por defecto.
 
 Próximas entregas: ampliar fundamentos + flash y exposición; planos/ángulos y composición controlada; diagramador de iluminación; progreso avanzado; óptica/revelado/especialización; QA integral; producción solo con autorización.
+
+## Incremento DEV 0.2.0
+- 15 lecciones y 9 paneles: se añaden siete lecciones de flash y una de fracciones de stop; balance ambiente/flash, potencia requerida y factor de stop.
+- Modelos ideales con supuestos visibles; sin simulación HSS/TTL ni especificaciones de equipo inferidas. Se conservan los IDs y esquema local 1.
+- Pendientes: esquemas de iluminación, modificadores detallados, planos/ángulos, composición, catálogo verificado y validación visual/educativa multidispositivo. Ningún requisito se elimina.
+- Incidencia Safari: usar raíz canónica sin redirecciones en caché; el usuario confirmó recuperación en navegación normal. Validación de futuras actualizaciones PWA aún pendiente.
