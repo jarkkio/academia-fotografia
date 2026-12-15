@@ -1,0 +1,12 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {flashBalance,requiredFlashPower,stopFactor} from "../src/core/flash.js";
+const b={n:4,t:.008,iso:100,power:.25,distance:2};
+const eq=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,a+" != "+b);
+test("referencia y suma lineal",()=>{const r=flashBalance(b);eq(r.ambient,1);eq(r.flash,1);eq(r.total,2);eq(r.flashShare,.5);eq(r.nominalStops,0)});
+test("tiempo afecta ambiente",()=>{const r=flashBalance({...b,t:.016});eq(r.ambient,2);eq(r.flash,1)});
+test("ISO afecta respuesta, no fotones",()=>{const r=flashBalance({...b,iso:400});eq(r.total,2);eq(r.nominal,8);eq(r.nominalStops,2)});
+test("distancia y potencia",()=>{eq(flashBalance({...b,distance:4,power:.125}).flash,.125)});
+test("apertura afecta ambas fuentes",()=>{const r=flashBalance({...b,n:8});eq(r.ambient,.25);eq(r.flash,.25)});
+test("límite de sincronía y entradas",()=>{eq(flashBalance({...b,t:.001,power:0}).flash,0);assert.throws(()=>flashBalance({...b,t:.001}),RangeError);assert.throws(()=>flashBalance({...b,power:2}),RangeError)});
+test("potencia requerida, incluso superior a 1/1",()=>{eq(requiredFlashPower(32,100,4,4),.25);eq(requiredFlashPower(32,100,8,8),4);eq(requiredFlashPower(32,400,4,4),.0625)});
+test("tercios y medios de stop",()=>{eq(stopFactor(1/3)**3,2);eq(stopFactor(.5),Math.SQRT2);eq(stopFactor(-2),.25);assert.throws(()=>stopFactor(Infinity),RangeError)});
