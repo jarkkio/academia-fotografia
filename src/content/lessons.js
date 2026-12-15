@@ -1,6 +1,14 @@
+import {visualLessons} from "./visual-lessons.js";
 import {flashLessons} from "./flash-lessons.js";
 
 export const sources={
+ compositionnikon:{"name":"Nikon · Pautas de composición","url":"https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/5-easy-composition-guidelines"},
+ compositionuf:{"name":"University of Florida · Digital Photography Composition Techniques","url":"https://ask.ifas.ufl.edu/publication/wc095"},
+ compositionbook:{"name":"Oxford University Press · Shot Composition Basics (resumen)","url":"https://academic.oup.com/book/39668/chapter-abstract/339654550"},
+ tamronangles:{"name":"Tamron · Ángulos y posiciones de cámara","url":"https://www.tamron.com/global/consumer/sp/impression/detail/article-what-is-camera-angles-and-positions.html"},
+ compositionadobe:{"name":"Adobe · Fundamentos de composición","url":"https://www.adobe.com/creativecloud/photography/technique/composition.html"},
+ portraitlighting:{"name":"Creative Hut Academy · Portrait Lighting Patterns","url":"https://creativehut.org/library/portrait-lighting-patterns/"},
+ portraitmpb:{"name":"MPB · Esquemas de iluminación","url":"https://www.mpb.com/en-uk/content/tips-and-techniques/learn-top-8-portrait-lighting-setups"},
  flashbasics:{"name":"Nikon · Fundamentos del flash","url":"https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/the-basics-of-flash-photography"},
  twolights:{"name":"Nikon · Iluminación con dos flashes","url":"https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/lighting-with-two-speedlights"},
  sonymode:{"name":"Sony A6000 · Modos de flash","url":"https://helpguide.sony.net/gbmig/45349334/v1/es/contents/TP0000381755.html"},
@@ -37,7 +45,8 @@ export const lessons=[
  {id:"stops",level:3,title:"Stops: multiplicar y dividir la luz",minutes:7,objective:"Convertir pasos de exposición en relaciones de luz.",basic:"Un stop es una forma de contar duplicaciones y mitades. +1 significa el doble; −1, la mitad. +2 significa cuatro veces; −2, un cuarto.",analogy:"Si cada escalón duplica tu dinero, después de tres escalones tendrás ocho veces lo inicial, no tres veces.",technical:"Una relación R se expresa como log₂(R) stops. La relación correspondiente a s stops es 2ˢ. Un tercio de paso equivale a multiplicar por aproximadamente 1.26.",advanced:"EV de ajustes = log₂(N²/t), con tiempo en segundos. Para la comparación nominal normalizada a ISO 100 usamos EV100 = EV − log₂(ISO/100). No es una medición de luminancia sin una exposición de referencia y calibración.",visual:"stops",exercise:"Calcula de memoria las relaciones de −3 a +3 stops. Luego prueba f/4 → f/8 y 1/125 → 1/30 aproximadamente.",error:"Sumar cantidades de luz directamente en stops. Los stops se suman cuando las relaciones de factores se multiplican.",summary:"R = 2ˢ; s = log₂(R).",refs:["exposure","metering"],lab:"equivalent",quiz:[{q:"¿A qué equivale +3 stops?",a:["3 veces","6 veces","8 veces"],correct:2,why:"2³ = 8."},{q:"¿Qué relación representa −2 stops?",a:["1/4","1/2","2"],correct:0,why:"2⁻² = 1/4."}]},
  {id:"equivalencia",level:3,title:"Exposición equivalente",minutes:9,objective:"Compensar un cambio de apertura, tiempo o ISO sin confundir luz y brillo.",basic:"Si cierras la apertura un stop, puedes duplicar el tiempo para conservar la luz capturada. También podrías subir ISO un stop para aproximar el brillo anterior, pero no recuperarías los fotones perdidos.",analogy:"Un recipiente puede llenarse con un grifo grande durante poco tiempo o con un grifo pequeño durante más tiempo.",technical:"Con escena y transmisión constantes, la exposición física escala como t/N². Para brillo nominal aproximado se incorpora ISO como factor de respuesta.",advanced:"Conservar exposición física: t₂ = t₁(N₂/N₁)². Conservar respuesta nominal: t₂ = t₁(N₂/N₁)²(ISO₁/ISO₂). Los valores comerciales y la transmisión real introducen diferencias.",visual:"stops",exercise:"Parte de f/4, 1/125 s, ISO 100. Calcula el tiempo a f/8 e ISO 100. Luego prueba ISO 400 y compara ambos criterios en el laboratorio.",error:"Usar ISO para afirmar que la exposición física es idéntica. Solo se conserva, aproximadamente, la respuesta nominal.",summary:"Igual brillo nominal no implica igual cantidad de luz.",refs:["exposure"],lab:"equivalent",quiz:[{q:"De f/4 a f/8 con ISO fijo, ¿cómo cambia el tiempo equivalente?",a:["×2","×4","÷4"],correct:1,why:"Cerrar dos stops requiere cuatro veces el tiempo."},{q:"Si ISO se multiplica por cuatro y todo lo demás permanece igual, ¿cambia la exposición física?",a:["Sí","No"],correct:1,why:"No se modificó la entrada de luz."}]},
  {id:"distancia-luz",level:3,title:"La luz y la distancia",minutes:7,objective:"Predecir la caída de iluminación de una fuente puntual.",basic:"Si duplicas la distancia de una fuente puntual, llega una cuarta parte de la iluminación, no la mitad. Esto es fundamental para colocar un flash.",analogy:"Imagina una esfera que se expande: al duplicar su radio, su superficie aumenta cuatro veces y la energía se reparte en más área.",technical:"Para una fuente puntual de intensidad fija, sin pérdidas y con orientación constante, E₂/E₁ = (d₁/d₂)².",advanced:"El cambio en stops es −2 log₂(d₂/d₁). El modelo no reproduce exactamente softboxes cercanos, rebotes, luz ambiental, haces no uniformes ni cambios de orientación.",visual:"distance",exercise:"Con un flash manual de potencia fija y condiciones seguras, compara un objeto a 1 m y 2 m del flash. Mantén cámara y ajustes fijos; controla la luz ambiente.",error:"Medir desde la cámara en vez de la fuente luminosa o aplicar la aproximación puntual a un modificador enorme y cercano.",summary:"Doble distancia → un cuarto de iluminación → −2 stops.",refs:["light"],lab:"distance",quiz:[{q:"Si duplicas la distancia a una fuente puntual, ¿qué fracción de luz llega?",a:["1/2","1/4","1/8"],correct:1,why:"La distancia aparece elevada al cuadrado."},{q:"¿Se aplica exactamente a un softbox grande situado muy cerca?",a:["Sí","No"],correct:1,why:"La fuente extensa cercana requiere otro modelo."}]},
- ...flashLessons
+ ...flashLessons,
+ ...visualLessons
 ];
 export const glossary=[
  ["Apertura","Relación entre focal y diámetro de pupila de entrada; se expresa mediante número f."],
@@ -55,7 +64,13 @@ export const glossary=[
  ["Potencia manual","Fracción nominal de la salida máxima del flash."],
  ["Sincronización X","Condición de sincronización convencional con el obturador."],
  ["Flash de relleno","Luz adicional para reducir sombras."],
- ["Reciclaje","Tiempo necesario para estar listo para el siguiente destello."]
+ ["Reciclaje","Tiempo necesario para estar listo para el siguiente destello."],
+ ["Plano fotográfico","Escala del sujeto respecto al encuadre."],
+ ["Azimut","Ángulo horizontal respecto a un eje de referencia."],
+ ["Elevación","Ángulo vertical respecto al plano horizontal."],
+ ["Tamaño aparente","Ángulo que abarca una fuente vista desde el sujeto."],
+ ["Rim light","Luz de contorno situada hacia detrás del sujeto."],
+ ["Relación de aspecto","Proporción entre ancho y alto del cuadro."]
 ];
 export const equipmentSeed=[
  ["Cámara","Sony A6000"],["Cámara","Sony A7 III"],["Objetivo","Tamron 17–70 mm f/2.8"],["Objetivo","Sigma 30 mm f/1.4"],["Objetivo","Sony 50 mm f/1.8"],["Objetivo","Sony 55–210 mm"],["Flash","Godox iT32"],["Disparador","Godox X5S"],["Modificador","Difusor blanco"],["Filtro","Filtros CTO"]
