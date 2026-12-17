@@ -23,3 +23,5 @@ input,select,textarea{border-color:var(--muted)}
 [data-light],#previewPhoto{cursor:crosshair}
 [data-light]:hover rect{stroke-width:3}
 #previewPhoto{width:auto;max-width:100%;max-height:60vh;margin:0 auto 14px}
+#nextFlash[hidden]{display:none}
+#challenge,#answerFlash{width:100%;min-width:0;max-width:100%}

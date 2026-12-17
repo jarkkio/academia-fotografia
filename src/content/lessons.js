@@ -2,6 +2,8 @@ import {visualLessons} from "./visual-lessons.js";
 import {flashLessons} from "./flash-lessons.js";
 
 export const sources={
+ modifiers:{name:"Profoto · Modificadores en exteriores",url:"https://www.profoto.com/int/en/still-photography/tips-tricks/3-best-modifiers-for-on-location-photography/"},
+ gridflash:{name:"Profoto · Control de cobertura con rejilla",url:"https://www.profoto.com/us/en/shop/products/light-shaping-tools/grids/ocf-softgrid-50-2x3"},
  compositionnikon:{"name":"Nikon · Pautas de composición","url":"https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/5-easy-composition-guidelines"},
  compositionuf:{"name":"University of Florida · Digital Photography Composition Techniques","url":"https://ask.ifas.ufl.edu/publication/wc095"},
  compositionbook:{"name":"Oxford University Press · Shot Composition Basics (resumen)","url":"https://academic.oup.com/book/39668/chapter-abstract/339654550"},

@@ -60,3 +60,8 @@ Próximas entregas: ampliar fundamentos + flash y exposición; planos/ángulos y
 
 ### 0.5.1
 Al modificar el esquema, el consejo pasa a posición personalizada para evitar atribuir sombras de un preset a otra geometría.
+
+## DEV 0.6.0 · Flash manual
+- Nivel 7, elección de modificadores y evaluación. Laboratorio → Flash paso a paso. Cuatro retos independientes con barras en unidades lineales y correcciones. Se conserva el progreso por ID. El porcentaje puede bajar al crecer el temario a 26 lecciones.
+- Referencias de Profoto enlazadas en la lección. El límite de 1/250 s y la pérdida de un paso son supuestos de práctica. Sin inferir compatibilidad, HSS ni transmisión del equipo personal.
+- QA: soluciones 1/8, 1/1, 1/250 s y 1/2. A 1/500 s no se deben presentar valores de exposición. Las prácticas libres no certifican progreso.
