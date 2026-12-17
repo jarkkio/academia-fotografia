@@ -10,3 +10,12 @@
 /* Monochrome interface; educational scene colors are intentionally independent. */
 input,select,textarea{border-color:var(--muted)}
 .lesson-visual svg text{fill:#202020}
+
+.studio{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,1fr);gap:16px;align-items:start}
+.studio canvas{display:block;width:100%;height:auto;border-radius:10px;margin:0 0 10px}
+.studio strong+canvas{margin:12px 0 4px}
+.studio small{display:block;text-align:center}
+.studio button{margin-bottom:6px}
+.studio .dials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(118px,100%),1fr));gap:12px}
+.dials select{display:block;width:100%;min-height:44px;margin-top:4px}
+@media(max-width:960px){.studio{grid-template-columns:minmax(0,1fr);gap:0}}

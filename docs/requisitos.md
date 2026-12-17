@@ -47,3 +47,8 @@ Próximas entregas: ampliar fundamentos + flash y exposición; planos/ángulos y
 - Los esquemas se ajustan mediante controles de posición, altura y distancia de las luces; arrastre directo, guardado/exportación de esquemas, comparativas fotográficas reales, presets adicionales, composición avanzada y modificadores exhaustivos quedan pendientes.
 - Pruebas de geometría y trazabilidad agregadas al build. Conservado esquema de progreso 1; validación real en Safari/PWA, accesibilidad y pedagógica pendientes.
 - Referencias nuevas: Nikon, Adobe, Tamron, University of Florida, Oxford University Press (resumen), Creative Hut y MPB. Sin código ni despliegues en main.
+
+## DEV 0.4.0 · Cámara virtual
+- Laboratorio → Cámara virtual. Escena sintética de rotor a 1 vuelta/s. Referencia temporal, dos retos sin impacto en progreso, histograma de salida, comparación y reinicio.
+- Se reutiliza flashBalance para separar exposición y respuesta ISO. Desenfoque y grano ilustrativos, sin calibración de cámara. Referencia educativa https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm
+- QA manual: f/2 a 1/500 s conserva el ambiente de f/4 a 1/125 s. Con estos últimos ajustes y flash a 1/4 a 2 m se espera 50 % de destello. Comparar, volver y reiniciar. Pendiente validar en Safari y dispositivos físicos.
