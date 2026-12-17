@@ -57,3 +57,6 @@ Próximas entregas: ampliar fundamentos + flash y exposición; planos/ángulos y
 - Laboratorio → Luz sobre tu foto. Copia local temporal en canvas sRGB hasta 800 px, ajuste general y máscara radial, original y recorte de canales. Sin persistencia, envío ni modificación del archivo. JPEG, PNG y WebP hasta 20 MB. HEIC y RAW pendientes.
 - Laboratorio → Esquemas de iluminación. Arrastre en planta, orientación del modelo y órbita de cámara a 4 m. Los controles permiten ajustes con teclado. Los esquemas recuperan la geometría inicial al seleccionarlos. Pendientes guardado de planos, posiciones libres de cámara/modelo y validación táctil en equipos físicos.
 - La edición de tonos no predice sombras. QA: un paso local sobre gris 128 produce 176 en el centro y 128 fuera. Arrastrar luz principal a la derecha debe aproximar 90°. Volver a la muestra descarta la foto.
+
+### 0.5.1
+Al modificar el esquema, el consejo pasa a posición personalizada para evitar atribuir sombras de un preset a otra geometría.
