@@ -5,7 +5,7 @@ import {createHash} from "node:crypto";
 import {deflateSync} from "node:zlib";
 import {execFileSync} from "node:child_process";
 import {makeWorker} from "./service-worker.js";
-execFileSync(process.execPath,["--test","tests/math.test.js","tests/service-worker.test.js","tests/flash.test.js","tests/visual.test.js","tests/studio.test.js","tests/photo.test.js"],{stdio:"inherit"});
+execFileSync(process.execPath,["--test","tests/math.test.js","tests/service-worker.test.js","tests/flash.test.js","tests/visual.test.js","tests/studio.test.js","tests/photo.test.js","tests/gear.test.js"],{stdio:"inherit"});
 rmSync("dist",{recursive:true,force:true});mkdirSync("dist");cpSync("src","dist",{recursive:true});
 const dev=process.env.CF_PAGES_BRANCH==="dev"||process.env.CF_PAGES_BRANCH===undefined;
 const manifest=JSON.parse(readFileSync("dist/manifest.webmanifest","utf8"));if(dev){manifest.name+=" DEV";manifest.short_name+=" DEV"}writeFileSync("dist/manifest.webmanifest",JSON.stringify(manifest));

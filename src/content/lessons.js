@@ -75,5 +75,5 @@ export const glossary=[
  ["Relación de aspecto","Proporción entre ancho y alto del cuadro."]
 ];
 export const equipmentSeed=[
- ["Cámara","Sony A6000"],["Cámara","Sony A7 III"],["Objetivo","Tamron 17–70 mm f/2.8"],["Objetivo","Sigma 30 mm f/1.4"],["Objetivo","Sony 50 mm f/1.8"],["Objetivo","Sony 55–210 mm"],["Flash","Godox iT32"],["Disparador","Godox X5S"],["Modificador","Difusor blanco"],["Filtro","Filtros CTO"]
+ ["Cámara","Sony A6000"],["Objetivo","Tamron 17–70 mm f/2.8"],["Objetivo","Sigma 30 mm f/1.4"],["Objetivo","Sony 50 mm f/1.8"],["Objetivo","Sony 55–210 mm"],["Flash","Godox iT32"],["Disparador","Godox X5S"],["Modificador","Difusor blanco"],["Filtro","Filtros CTO"]
 ];

@@ -65,3 +65,8 @@ Al modificar el esquema, el consejo pasa a posición personalizada para evitar a
 - Nivel 7, elección de modificadores y evaluación. Laboratorio → Flash paso a paso. Cuatro retos independientes con barras en unidades lineales y correcciones. Se conserva el progreso por ID. El porcentaje puede bajar al crecer el temario a 26 lecciones.
 - Referencias de Profoto enlazadas en la lección. El límite de 1/250 s y la pérdida de un paso son supuestos de práctica. Sin inferir compatibilidad, HSS ni transmisión del equipo personal.
 - QA: soluciones 1/8, 1/1, 1/250 s y 1/2. A 1/500 s no se deben presentar valores de exposición. Las prácticas libres no certifican progreso.
+
+## DEV 0.7.0 · Mi equipo
+- Catálogo local con fichas oficiales por variante. La selección explícita de objetivos activa el cálculo con ILCE-6000. El iT32 usa NG nominal 18 m. No se certifica interoperabilidad de cámara, X5S y flash. Ajustes sugeridos para ensayos.
+- La plantilla excluye A7 III por corrección del propietario. Se respetan los registros anteriores, incluso A7 III si ya existe. Los respaldos de esquema 1 admiten un ID de modelo opcional validado por tipo. No se infieren variantes de nombres libres.
+- QA: cargar plantilla, vincular SEL50F18, comprobar 75 mm equivalentes y 26.4°, recargar y verificar. A ISO 100 y 1/4 de potencia a f/8 se esperan 1.125 m teóricos. Pendiente ensayo físico.

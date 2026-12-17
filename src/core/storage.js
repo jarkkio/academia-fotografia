@@ -1,3 +1,4 @@
+import {modelFor} from "../content/gear.js";
 
 const NAME="academia-fotografia",KEY="profile",VERSION=1;
 export const fresh=()=>({schema:1,completed:[],attempts:{},favorites:[],notes:{},practice:[],equipment:[],last:null,theme:"auto"});
@@ -19,7 +20,7 @@ export function validate(data,known){
  if(!data.attempts||typeof data.attempts!=="object"||Array.isArray(data.attempts))throw new Error("Evaluaciones inválidas");
  for(const id of known)if(Object.hasOwn(data.attempts,id)){const a=data.attempts[id];if(!a||!Number.isSafeInteger(a.count)||a.count<0||!Number.isFinite(a.best)||a.best<0||a.best>100)throw new Error("Resultado inválido");out.attempts[id]={count:a.count,best:a.best}}
  if(!Array.isArray(data.equipment)||data.equipment.length>200)throw new Error("Equipo inválido");
- for(const item of data.equipment){if(!item||!safe(item.name,150)||!safe(item.type,60)||!item.name.trim()||!item.type.trim())throw new Error("Equipo inválido");out.equipment.push({name:item.name,type:item.type})}
+ for(const item of data.equipment){if(!item||!safe(item.name,150)||!safe(item.type,60)||!item.name.trim()||!item.type.trim())throw new Error("Equipo inválido");out.equipment.push({name:item.name,type:item.type,...(modelFor(item)?{model:item.model}:{})})}
  out.last=known.includes(data.last)?data.last:null;out.theme=["auto","light","dark"].includes(data.theme)?data.theme:"auto";
  return out;
 }

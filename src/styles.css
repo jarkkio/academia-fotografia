@@ -25,3 +25,7 @@ input,select,textarea{border-color:var(--muted)}
 #previewPhoto{width:auto;max-width:100%;max-height:60vh;margin:0 auto 14px}
 #nextFlash[hidden]{display:none}
 #challenge,#answerFlash{width:100%;min-width:0;max-width:100%}
+#kit select,#kit input,[data-variant]{display:block;max-width:100%;width:100%;margin:6px 0 12px}
+#kit section,.listrow:has([data-variant])>div{min-width:0}
+#zoomLabel[hidden]{display:none}
+@media(max-width:600px){.listrow:has([data-variant]){display:block}.listrow:has([data-variant]) button{margin-top:10px}}
