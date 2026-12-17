@@ -19,3 +19,7 @@ input,select,textarea{border-color:var(--muted)}
 .studio .dials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(118px,100%),1fr));gap:12px}
 .dials select{display:block;width:100%;min-height:44px;margin-top:4px}
 @media(max-width:960px){.studio{grid-template-columns:minmax(0,1fr);gap:0}}
+#visualOutput svg:has([data-light]){touch-action:none;user-select:none}
+[data-light],#previewPhoto{cursor:crosshair}
+[data-light]:hover rect{stroke-width:3}
+#previewPhoto{width:auto;max-width:100%;max-height:60vh;margin:0 auto 14px}

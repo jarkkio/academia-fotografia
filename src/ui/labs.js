@@ -1,3 +1,4 @@
+import {renderPhoto} from "./photo.js";
 import {renderStudio} from "./studio.js";
 
 import * as m from "../core/math.js";
@@ -13,6 +14,7 @@ const nfield=(id="n",label="Apertura f/",v=4)=>field(id,label,.7,128,"any",v);
 const tfield=(id="t",label="Tiempo (s)",v=.008)=>field(id,label,.00001,3600,"any",v);
 const ifield=(id="iso",label="ISO",v=100)=>field(id,label,25,409600,1,v);
 const descriptions={
+ photo:["Luz sobre tu foto","Edición local","Compara exposición y máscara radial sobre una fotografía de tu dispositivo."],
  studio:["Cámara virtual","Estudio interactivo","Fotografía un molinillo en movimiento. Compara luz, ruido, destello e histograma."],
  ...visualDescriptions,
  balance:["Flash y ambiente","Modelo A + B","Compara las contribuciones lineales con un destello manual completo. Sin HSS ni TTL."],
@@ -28,6 +30,7 @@ const descriptions={
 export const labIds=Object.keys(descriptions);
 export function labCards(){return labIds.map((id)=>'<a class="tile" href="#lab/'+id+'"><span class="eyebrow">'+descriptions[id][1]+'</span><h3>'+descriptions[id][0]+'</h3><p>'+descriptions[id][2]+'</p><span class="arrow">Abrir herramienta →</span></a>').join("")}
 export function renderLab(root,id){
+ if(id==="photo")return renderPhoto(root);
  if(id==="studio")return renderStudio(root);
  if(Object.hasOwn(visualDescriptions,id)){renderVisualLab(root,id);return;}
  const [title,kind,desc]=descriptions[id]??descriptions.exposure;

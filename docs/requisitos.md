@@ -52,3 +52,8 @@ Próximas entregas: ampliar fundamentos + flash y exposición; planos/ángulos y
 - Laboratorio → Cámara virtual. Escena sintética de rotor a 1 vuelta/s. Referencia temporal, dos retos sin impacto en progreso, histograma de salida, comparación y reinicio.
 - Se reutiliza flashBalance para separar exposición y respuesta ISO. Desenfoque y grano ilustrativos, sin calibración de cámara. Referencia educativa https://cdn.cambridgeincolour.com/tutorials/camera-exposure.htm
 - QA manual: f/2 a 1/500 s conserva el ambiente de f/4 a 1/125 s. Con estos últimos ajustes y flash a 1/4 a 2 m se espera 50 % de destello. Comparar, volver y reiniciar. Pendiente validar en Safari y dispositivos físicos.
+
+## DEV 0.5.0 · Retrato y luz
+- Laboratorio → Luz sobre tu foto. Copia local temporal en canvas sRGB hasta 800 px, ajuste general y máscara radial, original y recorte de canales. Sin persistencia, envío ni modificación del archivo. JPEG, PNG y WebP hasta 20 MB. HEIC y RAW pendientes.
+- Laboratorio → Esquemas de iluminación. Arrastre en planta, orientación del modelo y órbita de cámara a 4 m. Los controles permiten ajustes con teclado. Los esquemas recuperan la geometría inicial al seleccionarlos. Pendientes guardado de planos, posiciones libres de cámara/modelo y validación táctil en equipos físicos.
+- La edición de tonos no predice sombras. QA: un paso local sobre gris 128 produce 176 en el centro y 128 fuera. Arrastrar luz principal a la derecha debe aproximar 90°. Volver a la muestra descarta la foto.
